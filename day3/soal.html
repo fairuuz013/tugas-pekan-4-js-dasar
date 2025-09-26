@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- soal 1 and 2 -->
+    <h2>1 & 2. Simpan & Tampikan Username</h2>
+    <input type="text" id="username" placeholder="Masukan user name " />
+    <button id="saveBtn">Tampilkan Username</button>
+    <hr />
+
+    <!-- soal 3  -->
+    <h2>Soal 3 login form hhwwhwh</h2>
+    <form id="loginForm">
+      <input type="text" id="uname" placeholder="Username" />
+      <input type="password" id="pass" placeholder="password" />
+      <button type="submit">Login</button>
+    </form>
+    <hr />
+
+    <!-- soal 4 -->
+    <button id="logoutBtn">Logout</button>
+    <hr />
+
+    <!-- soal 5 -->
+    <button id="countBtn">Tambah</button>
+    <p id="display"></p>
+    <hr />
+
+    <!-- soal 6 and 7 -->
+    <select id="theme">
+      <option value="light">light</option>
+      <option value="dark">dark</option>
+    </select>
+    <button id="saveTheme">Simpan Tema</button>
+    <hr />
+
+    <!-- soal 8 and 9 -->
+    <input type="text" id="item" placeholder="Barang" />
+    <button id="addItem">Tambah</button>
+    <ul id="list"></ul>
+    <hr />
+
+    <!-- soal 10 -->
+    <button id="clearAll">Hapus semua</button>
+
+    <!-- soal 11  and 12-->
+    <form id="biodataFrom">
+      <input type="nama" placeholder="nama" />
+      <input type="umur" placeholder="umur" />
+      <input type="email" placeholder="email" />
+      <button type="submit">simpan</button>
+    </form>
+    <div id="biodata"></div>
+    <hr />
+
+    <!-- soal 13 -->
+    <form id="uniqueForm">
+      <input id="newUser" placeholder="Username Baru" />
+      <button type="submit">Simpan</button>
+    </form>
+    <hr />
+
+    <!-- soal 14 -->
+    <button id="gantiUser">Ganti Username</button>
+
+    <!-- soal 15 -->
+    <form id="rememberForm">
+      <input id="userLogin" placeholder="Username" />
+      <input type="password" id="passLogin" placeholder="Password" />
+      <label> <input type="checkbox" id="remember" /> Remember Me </label>
+      <button type="submit">Login</button>
+    </form>
+
+    <script>
+      // soal 1 and 2
+      document.getElementById("saveBtn").addEventListener("click", function () {
+        let user = document.getElementById("username").value;
+        localStorage.setItem("username", user);
+        alert("username berasil di simpan");
+      });
+      document
+        .getElementById("username")
+        .addEventListener("click", function () {
+          let user = localStorage.getItem("username");
+          alert("Username kamu adalah " + user);
+        });
+
+      // soal 3
+      document.getElementById("loginForm") /
+        addEventListener("submit", function (e) {
+          e.preventDefault();
+          let uname = document.getElementById("uname");
+          let pass = document.getElementById("pass");
+          localStorage.setItem("username", uname);
+          localStorage.setItem("password", pass);
+          alert("Anjay login nya berasil");
+        });
+
+      // soal 4
+      document
+        .getElementById("logoutBtn")
+        .addEventListener("click", function () {
+          localStorage.removeItem("username");
+          localStorage.removeItem("password");
+          alert("Kamu  sudah logout mataneh weoeoeoe");
+        });
+
+      // soal 5
+      let count = parseInt(localStorage.getItem("counter")) || 0;
+      document.getElementById("display").innerHTML = count;
+      document
+        .getElementById("countBtn")
+        .addEventListener("click", function () {
+          count++;
+          localStorage.setItem("counter", count);
+          document.getElementById("display").innerHTML = count;
+        });
+
+      // soal 6 and 7
+      document
+        .getElementById("saveTheme")
+        .addEventListener("click", function () {
+          let theme = document.getElementById("theme").value;
+          localStorage.setItem("theme", theme);
+          alert("tema telah di simpan: " + theme);
+          applyTheme();
+        });
+
+      function applyTheme() {
+        let theme = localStorage.getItem("theme");
+        if (theme === "dark") {
+          document.body.style.background = "black";
+          document.body.style.color = "white";
+        } else {
+          document.body.style.background = "white";
+          document.body.style.color = "black";
+        }
+      }
+
+      //   soal 8 and 9
+      let belanja = JSON.parse(localStorage.getItem("list")) || [];
+
+      function renderList() {
+        let ul = document.getElementById("list");
+        ul.innerHTML = "";
+        belanja.forEach((barang) => {
+          let li = document.createElement("li");
+          li.textContent = barang; // isi li dengan nama barang
+          ul.appendChild(li); // masukin li ke dalam ul
+        });
+      }
+
+      renderList();
+
+      document.getElementById("addItem").addEventListener("click", function () {
+        let item = document.getElementById("item").value;
+        belanja.push(item);
+        localStorage.setItem("list", JSON.stringify(belanja));
+        renderList();
+      });
+
+      // soal 10
+      document
+        .getElementById("clearAll")
+        .addEventListener("click", function () {
+          localStorage.clear();
+          alert("Semua data terhapus!");
+        });
+
+      //   soal 11 and 1w=2
+      document
+        .getElementById("biodataForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          localStorage.setItem("nama", document.getElementById("nama").value);
+          localStorage.setItem("umur", document.getElementById("umur").value);
+          localStorage.setItem("email", document.getElementById("email").value);
+        });
+
+      window.onload = function () {
+        let bio = `
+      Nama: ${localStorage.getItem("nama")} <br>
+      Umur: ${localStorage.getItem("umur")} <br>
+      Email: ${localStorage.getItem("email")}
+    `;
+        document.getElementById("biodata").innerHTML = bio;
+      };
+
+      //   soal 1e-3
+      document
+        .getElementById("uniqueForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (localStorage.getItem("username")) {
+            alert("Username sudah ada!");
+          } else {
+            localStorage.setItem(
+              "username",
+              document.getElementById("newUser").value
+            );
+            alert("Username disimpan!");
+          }
+        });
+
+      //   soal 1r4
+      document
+        .getElementById("gantiUser")
+        .addEventListener("click", function () {
+          let newUser = prompt("Masukkan username baru:");
+
+          if (newUser && newUser.trim() !== "") {
+            localStorage.setItem("username", newUser.trim());
+            alert("Username berhasil diganti menjadi: " + newUser);
+          } else {
+            alert("Username tidak boleh kosong!");
+          }
+        });
+
+      // soal 1f5
+      document
+        .getElementById("rememberForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          let user = document.getElementById("userLogin").value;
+          let pass = document.getElementById("passLogin").value;
+          let remember = document.getElementById("remember").checked;
+
+          if (remember) {
+            localStorage.setItem("username", user);
+            localStorage.setItem("password", pass);
+          }
+          alert("Login berhasil!");
+        });
+    </script>
+  </body>
+</html>

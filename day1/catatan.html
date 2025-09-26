@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- 
+        Tombol ini kita kasih 2 event:
+        1. onmousedown  → jalanin fungsi sapa() waktu mouse ditekan
+        2. onmouseup    → jalanin fungsi reversesapa() waktu mouse dilepas
+        Catatan penting:
+        - "this" artinya tombol itu sendiri yang lagi dipencet
+        - Jadi tombolnya bisa ngirim dirinya ke fungsi JavaScript 
+    -->
+    <button onmousedown="sapa(this)" onmouseup="reversesapa(this)">
+        Hover over me
+    </button>
+
+    <script>
+        /*
+            Fungsi sapa():
+            - Dipanggil pas mouse ditekan di tombol
+            - Parameter "id" di sini sebenarnya tombol itu sendiri (karena dikirim lewat "this")
+            - innerHTML dipakai buat mengganti isi teks dari tombol
+        */
+        function sapa(id){
+            id.innerHTML = "Hello World!"   // teks tombol berubah jadi "Hello World!"
+        }
+
+        /*
+            Fungsi reversesapa():
+            - Dipanggil pas mouse dilepas dari tombol
+            - Parameternya sama: tombol itu sendiri
+            - innerHTML dipakai lagi buat balikin teks tombol ke semula
+        */
+        function reversesapa(id){
+            id.innerHTML = "Hover over me" // teks tombol kembali ke "Hover over me"
+        }
+    </script>
+</body>
+</html>

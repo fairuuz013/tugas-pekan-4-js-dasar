@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- soal 1 -->
+    <form id="myForm">
+      <label>Nama:</label>
+      <input type="text" id="nama" /><br /><br />
+
+      <!-- soal 2 -->
+      <label>Usia:</label>
+      <input type="number" id="usia" /><br /><br />
+
+      <!-- soal 3 -->
+      <label>Password:</label>
+      <input type="password" id="password" /><br /><br />
+
+      <!-- soal 4 -->
+      <label>Email:</label>
+      <input type="text" id="email" /><br /><br />
+
+      <!-- soal 5 -->
+      <label>Nomor HP:</label>
+      <input type="text" id="hp" /><br /><br />
+
+      <!-- soal 6 -->
+      <label>Konfirmasi password:</label>
+      <input type="password" id="comfirmPassword" /><br /><br />
+
+      <!-- soal 7 -->
+      <label>Tanggal:</label>
+      <input type="date" id="tanggal" /><br /><br />
+
+      <!-- soal 8 -->
+      <label>Username:</label>
+      <input type="text" id="username" /><br /><br />
+
+      <!-- soal 9 -->
+      <label>Username:</label>
+      <input type="text" id="loginUser" /><br />
+      <label>Login password</label>
+      <input type="password" id="loginPass" /><br /><br />
+
+      <!-- soal 10 -->
+      <label><input type="checkbox" id="setuju" />Saya setuju</label>
+      <br /><br />
+
+      <!-- soal 11 -->
+      <input
+        type="number"
+        id="angka"
+        placeholder="musukan angka genap"
+      /><br /><br />
+
+      <!-- soal 12 -->
+      <textarea
+        id="komentar"
+        placeholder="Komentar (max 200 karater)"
+      ></textarea
+      ><br /><br />
+
+      <!-- soal 13 -->
+      <select id="pilihan">
+        <option value="">--Pilih--</option>
+        <option value="A">Pilihan A</option>
+        <option value="B">Pilihan B</option>
+        <!-- soal 14 -->
+        <input type="file" id="file" /><br /><br />
+      </select>
+
+      <button type="submit">Submit</button>
+    </form>
+    <script>
+      // soal 1
+      document
+        .getElementById("myForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          let nama = document.getElementById("nama").value;
+          if (nama === "") {
+            alert("Wajib isi nama ");
+            return;
+          }
+
+          //   soal 2
+          let usia = document.getElementById("usia").value;
+          if (usia < 18) {
+            alert("Usia harus 18 atua lebih");
+            return;
+          }
+          // soal 3
+
+          let password = document.getElementById("password").value;
+          if (password.length < 8) {
+            alert("Password minimal 8 huruf");
+            return;
+          }
+
+          // soal 4
+          let email = document.getElementById("email").value;
+          let emailPattern = /^[\w.-]+@[\w.-]+\.\w{2,}$/;
+          if (!emailPattern.test(email)) {
+            alert("Email tidak valid");
+            return;
+            5;
+          }
+
+          //   soal 5
+          let hp = document.getElementById("hp").value;
+          if (isNaN(hp)) {
+            text;
+            alert("Nomor hp harus angka ");
+            return;
+          }
+
+          // soal 6
+          let comfirmPassword =
+            document.getElementById("comfirmPassword").value;
+          if (password !== comfirmPassword) {
+            alert("Password tidak sama");
+            return;
+          }
+
+          // soal 7
+          let tanggal = new Date(document.getElementById("tanggal").value);
+          let today = new Date();
+          if (tanggal > today) {
+            alert("Tanggal tidak boleh lebih dari hari ini");
+            return;
+          }
+
+          // soal 8
+          let username = document.getElementById("username").value;
+          let userPattern = /^[a-zA-Z0-9]{5,}$/;
+          if (!userPattern.test(username)) {
+            alert("Username minimal 5 huruf/angka");
+            return;
+          }
+
+          // soal 9
+          let loginUser = document.getElementById("loginUser").value;
+          let loginPass = document.getElementById("loginPass").value;
+          if (!loginUser || !loginPass) {
+            alert("Isi semua field login");
+            return;
+
+            // soal 10
+          }
+          let setuju = document.getElementById("setuju");
+          if (!setuju.checked) {
+            alert("anda harus setuju");
+            return;
+          }
+
+          //   soal 11
+          let angka = document.getElementById("angka").value;
+          if (angka % 2 !== 0) {
+            alert("harus angka genap");
+            return;
+          }
+
+          // soal 12
+          let komentar = document.getElementById("komentar").value;
+          if (komentar.length > 200) {
+            alert("komentar maksimal 200 karakter");
+          }
+
+          //   soal 13
+          let pilihan = document.getElementById("pilihan").value;
+          if (pilihan === "") {
+            alert("Harap pilih opsi ");
+            return;
+          }
+
+          // soal 14
+          let file = document.getElementById("file").value.toLowerCase();
+          if (!(file.endsWith(".jpg") || file.endsWith(".png"))) {
+            alert("file harus .jpg atau .png");
+            return;
+          }
+
+          alert("Sukses! Semua validasi lolos ");
+        });
+    </script>
+  </body>
+</html>
